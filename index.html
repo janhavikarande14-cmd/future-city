@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Future City 2099</title>
+
+<style>
+
+/* GLOBAL */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #01010f, #05052a, #000);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/YKY28eT.png');
+    animation: starsMove 150s linear infinite;
+    z-index: -1;
+}
+
+@keyframes starsMove {
+    from { background-position: 0 0; }
+    to { background-position: -8000px 4000px; }
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 60px;
+    font-size: 45px;
+    color: cyan;
+    text-shadow: 0 0 25px cyan;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: center;
+    background: rgba(0,0,0,0.7);
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: cyan;
+    text-shadow: 0 0 10px cyan;
+}
+
+/* CITY */
+.city {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 500px;
+}
+
+/* BUILDINGS */
+.building {
+    width: 90px;
+    margin: 6px;
+    background: linear-gradient(to top, #111, #555);
+    position: relative;
+    box-shadow: 0 0 25px cyan;
+}
+
+.building::before {
+    content: "";
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    top: 10%;
+    left: 10%;
+    background: repeating-linear-gradient(
+        to bottom,
+        #0ff 0px,
+        #0ff 2px,
+        transparent 5px,
+        transparent 10px
+    );
+    opacity: 0.6;
+}
+
+/* HEIGHT VARIATIONS */
+.b1 { height: 200px; }
+.b2 { height: 320px; }
+.b3 { height: 260px; }
+.b4 { height: 380px; }
+.b5 { height: 300px; }
+
+/* ROAD */
+.road {
+    height: 150px;
+    background: black;
+    position: relative;
+}
+
+.road::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    top: 50%;
+    background: repeating-linear-gradient(
+        to right,
+        yellow 0px,
+        yellow 20px,
+        transparent 40px
+    );
+    animation: roadMove 2s linear infinite;
+}
+
+@keyframes roadMove {
+    from { background-position: 0; }
+    to { background-position: 100px; }
+}
+
+/* FLYING CARS */
+.car {
+    position: absolute;
+    width: 70px;
+    animation: flyCar 12s linear infinite;
+}
+
+.car1 { top: 120px; }
+.car2 { top: 200px; animation-delay: 4s; }
+
+@keyframes flyCar {
+    0% { left: -100px; }
+    100% { left: 110%; }
+}
+
+/* SECTIONS */
+.section {
+    padding: 60px;
+    text-align: center;
+}
+
+/* CARDS */
+.card {
+    display: inline-block;
+    width: 300px;
+    margin: 20px;
+    padding: 20px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 15px;
+    box-shadow: 0 0 20px cyan;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 40px magenta;
+}
+
+/* IMAGES */
+.img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* BUTTON */
+button {
+    padding: 10px 20px;
+    background: cyan;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: magenta;
+    color: white;
+}
+
+/* FOOTER */
+footer {
+    background: black;
+    padding: 30px;
+    text-align: center;
+    color: gray;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<header>🌆 FUTURE CITY 2099 🚀</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Technology</a>
+<a href="#">Transport</a>
+<a href="#">AI</a>
+<a href="#">Space</a>
+</nav>
+
+<!-- CITY -->
+<div class="city">
+<div class="building b1"></div>
+<div class="building b2"></div>
+<div class="building b3"></div>
+<div class="building b4"></div>
+<div class="building b5"></div>
+</div>
+
+<div class="road"></div>
+
+<img class="car car1" src="https://i.imgur.com/7Qp5QZP.png">
+<img class="car car2" src="https://i.imgur.com/7Qp5QZP.png">
+
+<!-- TECHNOLOGY -->
+<div class="section">
+<h2>⚡ Advanced Technology</h2>
+
+<div class="card">
+<img class="img" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+<p>Quantum computers control the entire infrastructure.</p>
+<button>Learn More</button>
+</div>
+
+<div class="card">
+<img class="img" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564">
+<p>Energy is fully renewable and limitless.</p>
+<button>Learn More</button>
+</div>
+
+</div>
+
+<!-- TRANSPORT -->
+<div class="section">
+<h2>🚗 Smart Transport</h2>
+
+<div class="card">
+<img class="img" src="https://images.unsplash.com/photo-1502877338535-766e1452684a">
+<p>Flying taxis reduce traffic congestion.</p>
+<button>Explore</button>
+</div>
+
+<div class="card">
+<img class="img" src="https://images.unsplash.com/photo-1493238792000-8113da705763">
+<p>Hyperloop connects cities in minutes.</p>
+<button>Explore</button>
+</div>
+
+</div>
+
+<!-- AI -->
+<div class="section">
+<h2>🤖 Artificial Intelligence</h2>
+
+<div class="card">
+<img class="img" src="https://images.unsplash.com/photo-1581090700227-1e8b5b8c7f79">
+<p>Robots assist in daily human life.</p>
+<button>Details</button>
+</div>
+
+<div class="card">
+<img class="img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+<p>AI predicts and prevents disasters.</p>
+<button>Details</button>
+</div>
+
+</div>
+
+<!-- SPACE -->
+<div class="section">
+<h2>🚀 Space Expansion</h2>
+
+<div class="card">
+<img class="img" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa">
+<p>Humans live on Mars and Moon colonies.</p>
+<button>Discover</button>
+</div>
+
+<div class="card">
+<img class="img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa">
+<p>Space tourism is common for everyone.</p>
+<button>Discover</button>
+</div>
+
+</div>
+
+<footer>
+© 2099 Future City | Ultra Advanced HTML Project
+</footer>
+
+</body>
+</html>
